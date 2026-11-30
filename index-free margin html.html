@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Margin Leak Calculator + Instant Ad Generator | OneTimeOps</title>
+<meta name="description" content="Find out how much unpaid extra work costs you per year, then generate ready-to-post ads in seconds. Free. Runs offline in your browser.">
+<style>
+:root{--bg:#0b0c10;--s1:#14161d;--s2:#1b1e27;--line:#2a2e3b;--ink:#f2f3f7;--mute:#9aa0b2;--hot:#ffb020;--hotink:#1a1200;--cool:#5eead4;--field:#0f1117;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f5f1;--s1:#fff;--s2:#f0eee8;--line:#dcd9cf;--ink:#16171c;--mute:#5d6170;--hot:#c76a00;--hotink:#fff;--cool:#0f766e;--field:#fbfaf7}}
+*{box-sizing:border-box}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+background-image:radial-gradient(900px 420px at 85% -10%,color-mix(in srgb,var(--hot) 14%,transparent),transparent 70%)}
+.wrap{max-width:880px;margin:0 auto;padding:22px 16px 56px}
+.brand{font-weight:700;letter-spacing:.2px;color:var(--mute);font-size:14px;margin-bottom:22px}
+.brand b{color:var(--ink)}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.02em;max-width:18ch}
+.lead{color:var(--mute);max-width:56ch;margin:0 0 22px}
+.tabs{display:flex;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mute);padding:11px 8px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--mute);margin:14px 0 5px}label:first-child{margin-top:0}
+input,select{width:100%;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:inherit}
+input[type=range]{padding:0;accent-color:var(--hot)}
+.rv{float:right;color:var(--ink);font-weight:700}
+.big{font-size:clamp(46px,13vw,84px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--hot);font-variant-numeric:tabular-nums;margin:6px 0}
+.cap{color:var(--mute);font-size:14px}
+.stat{display:flex;gap:10px;margin:14px 0}
+.stat div{flex:1;background:var(--s2);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--mute)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:13px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--hot);color:var(--hotink);margin-top:10px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.sm{padding:6px 12px;font-size:13px;width:auto;margin:0;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:7px;font-weight:600;cursor:pointer}
+.sm.ok{background:var(--cool);color:#032b27;border-color:var(--cool)}
+.out{margin-top:18px}.blk{background:var(--s1);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.bh{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+pre{margin:0;padding:12px;white-space:pre-wrap;word-break:break-word;font:14px/1.55 inherit;font-family:inherit}
+.hide{display:none}.note{color:var(--mute);font-size:13px;margin-top:10px}
+#tools{margin-top:34px}#tools h2{font-size:clamp(24px,5vw,34px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:16px}
+.pc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:130px}
+.pc:hover{border-color:var(--cool)}.pc b{font-size:15px;line-height:1.3}.pc span{color:var(--mute);font-size:13px;flex:1}
+.pc i{font-style:normal;font-weight:700;color:var(--hot);font-size:15px}.pc.top{border-color:var(--hot)}
+footer{margin-top:30px;color:var(--mute);font-size:13px;text-align:center}footer a{color:var(--cool)}
+@media(prefers-reduced-motion:no-preference){.btn,.tabs button{transition:filter .15s,background .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><b>OneTimeOps</b> free tools</div>
+<h1>How much do unpaid extras cost you?</h1>
+<p class="lead">Move the sliders and see your yearly loss. Then switch to the ad generator and get ready-to-post copy in seconds. Free, private, runs in your browser.</p>
+
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" aria-selected="true">Margin Leak Calculator</button>
+<button role="tab" id="t2" aria-selected="false">Instant Ad Generator</button>
+</div>
+
+<div id="p1">
+<div class="two">
+<div class="card">
+<label>Your hourly rate <span class="rv" id="v1"></span></label><input type="range" id="r1" min="20" max="300" step="5" value="60">
+<label>Unpaid extras per month <span class="rv" id="v2"></span></label><input type="range" id="r2" min="1" max="30" value="4">
+<label>Hours lost per extra <span class="rv" id="v3"></span></label><input type="range" id="r3" min="0.5" max="12" step="0.5" value="2">
+</div>
+<div class="card">
+<div class="cap">You give away every year</div>
+<div class="big" id="big">€0</div>
+<div class="stat"><div><b id="s1">0</b><span>hours</span></div><div><b id="s2">0</b><span>working days</span></div><div><b id="s3">0</b><span>per month</span></div></div>
+<button class="btn" id="cta">Stop the leak: see all tools</button>
+<button class="btn alt" id="share">Share my result</button>
+<div class="note">One payment. No subscription. Works offline.</div>
+</div>
+</div>
+<div class="card" style="margin-top:18px"><div class="cap" style="margin-bottom:6px">Your ready-to-post caption</div><pre id="cap"></pre><button class="sm" id="cc" style="margin-top:8px">Copy</button></div>
+</div>
+
+<div id="p2" class="hide">
+<div class="card">
+<div class="two">
+<div><label>Business name</label><input id="an" placeholder="e.g. Novak Renovations">
+<label>What you sell</label><input id="as" placeholder="e.g. bathroom renovations"></div>
+<div><label>Your audience</label><select id="aa"><option>homeowners</option><option>small businesses</option><option>real estate agents</option><option>online shop owners</option><option>agencies</option></select>
+<label>Offer or hook</label><input id="ao" placeholder="e.g. free quote in 24h"></div>
+</div>
+<label>Tone</label><select id="at"><option value="d">Direct</option><option value="p">Premium</option><option value="f">Friendly</option></select>
+<button class="btn" id="ag">Generate my ads</button>
+</div>
+<div class="out" id="aout"></div>
+</div>
+
+<section id="tools"><h2>Stop the leak: pick your tool</h2><div class="cap">One payment per tool. No subscriptions. Everything runs offline in your browser.</div><div class="pg" id="pl"></div></section>
+<footer>Free tool by <a id="home" target="_blank" rel="noopener">OneTimeOps</a>. More one-time-payment business tools in the shop.</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SHOP="https://payhip.com/OneTimeOps";
+var src="instagram_bio";try{var q=new URLSearchParams(location.search).get("src");if(q)src=q.replace(/[^a-z0-9_-]/gi,"").slice(0,30)||src}catch(e){}
+function shop(content){var u=new URL(SHOP);u.searchParams.set("utm_source",src);u.searchParams.set("utm_medium","free_tool");u.searchParams.set("utm_campaign","margin-leak-calculator");u.searchParams.set("utm_content",content);return u.toString()}
+$("home").href=shop("footer");
+/* Paste a direct Payhip product link into u (e.g. https://payhip.com/b/XXXXX) to send visitors straight to that product. Empty u opens the shop. */
+var PRODUCTS=[
+{n:"MarginPilot AI",d:"Scope creep protector, margin meter and change orders",p:"€39",u:"",top:1},
+{n:"Complete Agency & Founder Suite",d:"All-in-one OS with 6 standalone offline tools",p:"€79",u:"",top:1},
+{n:"ScopeFlow AI",d:"Scope of work and change order generator",p:"€29",u:""},
+{n:"Scope Creep & Change-Request Builder",d:"Change requests with scope lock",p:"",u:""},
+{n:"Profit-First Pricing & Scope Calculator",d:"Optimal project price and profit",p:"",u:""},
+{n:"Client Proposal & SOW Generator",d:"Digital proposals as PDF with signature block",p:"€19",u:""},
+{n:"Client Onboarding & Kickoff Brief Generator",d:"Kickoff brief template and scope lock",p:"€19",u:""},
+{n:"Retainer & Recurring Revenue Planner",d:"Retainer contracts and recurring revenue",p:"",u:""},
+{n:"Review & Reputation Engine",d:"Public reviews and reputation management",p:"€24",u:""},
+{n:"AutoReview Agent",d:"Smart review automation and replies",p:"€29",u:""},
+{n:"Brandad Studio",d:"Offline ads generator for feed, story and banner",p:"",u:""},
+{n:"Complete Solo-Founder Operating System Bundle",d:"All 6 tools with a unified dashboard",p:"",u:""}];
+function tl(p){var u=new URL(p.u||SHOP);u.searchParams.set("utm_source",src);u.searchParams.set("utm_medium","free_tool");u.searchParams.set("utm_campaign","margin-leak-calculator");u.searchParams.set("utm_content","tool_"+slug(p.n));return u.toString()}
+function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+var pl="";PRODUCTS.forEach(function(p){pl+='<a class="pc'+(p.top?' top':'')+'" target="_blank" rel="noopener" href="'+tl(p)+'"><b></b><span></span><i></i></a>'});
+$("pl").innerHTML=pl;var cs=$("pl").children;PRODUCTS.forEach(function(p,i){cs[i].children[0].textContent=p.n;cs[i].children[1].textContent=p.d;cs[i].children[2].textContent=p.p||"View in shop"});
+$("cta").onclick=function(){$("tools").scrollIntoView({behavior:still?"auto":"smooth"})};
+var eur=new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+var cur=0,tgt=0,raf=0,still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function tick(){cur+=(tgt-cur)*.18;if(Math.abs(tgt-cur)<1)cur=tgt;$("big").textContent=eur.format(Math.round(cur));if(cur!==tgt)raf=requestAnimationFrame(tick)}
+function selfLink(){return /^https?:/.test(location.protocol)?location.href.split("#")[0].split("?")[0]:shop("share")}
+function calc(){
+var r=+$("r1").value,n=+$("r2").value,h=+$("r3").value,hrs=n*h*12,tot=Math.round(r*hrs);
+$("v1").textContent="€"+r+"/h";$("v2").textContent=n;$("v3").textContent=h+" h";
+$("s1").textContent=Math.round(hrs);$("s2").textContent=(hrs/8).toFixed(1);$("s3").textContent=eur.format(Math.round(tot/12));
+tgt=tot;cancelAnimationFrame(raf);if(still){cur=tgt;$("big").textContent=eur.format(tgt)}else raf=requestAnimationFrame(tick);
+$("cap").textContent="I just checked: unpaid extras cost me about "+eur.format(tot)+" a year ("+(hrs/8).toFixed(1)+" working days).\nCheck yours in 10 seconds, free: "+selfLink();
+}
+["r1","r2","r3"].forEach(function(i){$(i).addEventListener("input",calc)});calc();
+
+function copy(t,b){var ok=function(){var o=b.textContent;b.textContent="Copied";b.classList.add("ok");setTimeout(function(){b.textContent=o;b.classList.remove("ok")},1400)};
+var fb=function(){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a);ok()};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+$("cc").onclick=function(){copy($("cap").textContent,this)};
+$("share").onclick=function(){var t=$("cap").textContent,b=this;if(navigator.share){navigator.share({text:t}).catch(function(){})}else copy(t,b)};
+
+function tab(n){$("p1").classList.toggle("hide",n!==1);$("p2").classList.toggle("hide",n!==2);$("t1").setAttribute("aria-selected",n===1);$("t2").setAttribute("aria-selected",n===2)}
+$("t1").onclick=function(){tab(1)};$("t2").onclick=function(){tab(2)};
+
+var TAGS={"homeowners":"#HomeImprovement #Renovation #LocalBusiness","small businesses":"#SmallBusiness #B2B #Growth","real estate agents":"#RealEstate #Property #Agents","online shop owners":"#Ecommerce #OnlineStore #Sales","agencies":"#Agency #Marketing #Creative"};
+function clip(s,n){s=s.replace(/\s+/g," ").trim();return s.length<=n?s:s.slice(0,n-1).replace(/\s+\S*$/,"")}
+function gen(){
+var n=$("an").value.trim()||"Your Business",s=$("as").value.trim()||"professional services",a=$("aa").value,o=$("ao").value.trim()||"free consultation",t=$("at").value;
+var H={d:"Looking for "+s+"? Stop searching.",p:"Considered "+s+" for "+a+" who expect more.",f:"Hey "+a+"! Need "+s+"? We have got you."};
+var C={d:"Message us now and get: "+o+".",p:"Enquire today. "+o.charAt(0).toUpperCase()+o.slice(1)+".",f:"Drop us a message, we would love to help. Bonus: "+o+"."};
+var I=H[t]+"\n\n"+n+" helps "+a+" get "+s+" done right, on time and without surprises.\n\n"+C[t]+"\nTap the link in bio.\n\n"+TAGS[a]+" #"+n.replace(/[^a-z0-9]/gi,"");
+var L=n+" works with "+a+" on "+s+".\n\nWhat clients value: clear scope, fixed expectations and no surprises on the invoice.\n\n"+C[t]+"\n\nMessage me to start the conversation.";
+var F=H[t]+"\n"+n+" delivers "+s+" for "+a+". "+C[t];
+var G="Headline 1: "+clip(s.charAt(0).toUpperCase()+s.slice(1),30)+"\nHeadline 2: "+clip(n+" | "+o,30)+"\nHeadline 3: "+clip("Book today, "+o,30)+"\nDescription 1: "+clip(n+" delivers "+s+" for "+a+". "+o.charAt(0).toUpperCase()+o.slice(1)+".",90)+"\nDescription 2: "+clip("Clear scope, fair price, fast start. Get in touch today.",90);
+var B=[["Instagram caption",I],["LinkedIn post",L],["Facebook ad",F],["Google Ads (headlines max 30, descriptions max 90)",G]];
+var h="";B.forEach(function(b){h+='<div class="blk"><div class="bh"><span>'+b[0]+'</span><button class="sm">Copy</button></div><pre></pre></div>'});
+$("aout").innerHTML=h+'<div class="card"><b>Want to promote your own tools like this?</b><div class="note">The full OneTimeOps toolkit is a one-time payment, no subscriptions.</div><a class="btn" id="cta2" target="_blank" rel="noopener">Browse the shop</a></div>';
+var pr=$("aout").querySelectorAll("pre");B.forEach(function(b,i){pr[i].textContent=b[1]});$("cta2").href=shop("ads_cta");
+}
+$("ag").onclick=gen;
+$("aout").addEventListener("click",function(e){var b=e.target.closest("button.sm");if(b)copy(b.parentNode.nextSibling.textContent,b)});
+})();
+</script>
+</body>
+</html>
